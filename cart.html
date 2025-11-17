@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Carrito de Compras</title>
+ <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Carrito de Compras</h1>
+    <p>Revise su pedido. Haga clic en el logo para finalizar la compra.</p>
+  </header>
+
+  <main id="cart-app" role="main" aria-live="polite">
+    <div id="cart-container">
+      <div id="cart-list"></div>
+
+      <div id="cart-controls">
+        <!-- Selector de zona -->
+        <label for="zona-select">Zona de envío:</label>
+        <select id="zona-select" aria-label="Zona de envío">
+          <option value="1">Zona 1 ($100)</option>
+          <option value="2">Zona 2 ($200)</option>
+          <option value="3">Zona 3 ($300)</option>
+        </select>
+
+        <div id="totales"></div>
+        <button id="vaciar-carrito">Vaciar carrito</button>
+      </div>
+
+      <!-- Logo de carrito grande: debe clickearse para finalizar -->
+      <div id="finalize-wrapper" title="Haga clic para finalizar la compra">
+        <img id="finalize-cart" src="cart-icon.png" alt="Finalizar compra" />
+        <div id="finalize-help">Haz clic en el logo para finalizar</div>
+      </div>
+    </div>
+  </main>
+  <nav class="main-nav">
+    <ul class="nav-menu">
+    <li><a class="nav-link" data-path="index.html" href="index.html">Inicio</a></li>
+    <li><a class="nav-link" data-path="cart.html" href="cart.html">Carrito</a></li>
+    <li><a class="nav-link" data-path="about.html" href="about.html">Acerca</a></li>
+  </ul>
+</nav>
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.all.min.js"></script>
+  <script src="cart.js"></script>
+  <script src="nav.js"></script>
+</body>
+</html>

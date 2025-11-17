@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Acerca — Mi Tienda</title>
+ <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+
+</head>
+<body data-page="about.html">
+  <header>
+    <div class="header-inner">
+      <h1>🛒 Simulador Carrito de Compras</h1>
+      <p>Pequeña tienda de ejemplo — simulador de carrito.</p>
+    </div>
+
+    <div class="header-cart">
+      <a href="cart.html" title="Ir al carrito">
+        <img id="cart-icon" src="cart-icon.png" alt="Carrito de compras" />
+        <span id="cart-count" aria-hidden="true">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="mi-tienda-app" role="main">
+    <section style="max-width:900px;margin:28px auto;padding:12px;">
+      <h2>Acerca de este proyecto</h2>
+      <p>Este proyecto es un simulador de carrito de compras construido para practicar manipulación del DOM, almacenamiento local (localStorage) y un flujo básico de e‑commerce.</p>
+
+      <h3>Características</h3>
+      <ul>
+        <li>Agregar y eliminar productos del carrito.</li>
+        <li>Ajustar cantidades y ver subtotales.</li>
+        <li>Elegir zona de envío y ver totales dinámicos.</li>
+      </ul>
+
+      <h3>Cómo usar</h3>
+      <ol>
+        <li>Ve a "Inicio" para ver el catálogo de productos.</li>
+        <li>Agrega productos al carrito y ajusta cantidades desde "Carrito".</li>
+        <li>En "Carrito" confirma el pedido para simular la finalización.</li>
+      </ol>
+
+      <h3>Contacto</h3>
+      <p>Si necesitas mejorar o integrar esto a un proyecto real, puedes usar este repositorio como base y adaptar la lógica a un backend real.</p>
+    </section>
+  </main>
+
+   <nav class="main-nav">
+    <ul class="nav-menu">
+    <li><a class="nav-link" data-path="index.html" href="index.html">Inicio</a></li>
+    <li><a class="nav-link" data-path="cart.html" href="cart.html">Carrito</a></li>
+    <li><a class="nav-link" data-path="about.html" href="about.html">Acerca</a></li>
+  </ul>
+</nav>
+
+  <script>
+    (function updateCartCount() {
+      const CART_KEY = 'mi_tienda_cart_v1';
+      function renderCount() {
+        try {
+          const raw = localStorage.getItem(CART_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          const count = parsed.reduce((acc, it) => acc + (it.cantidad || 0), 0);
+          const el = document.getElementById('cart-count');
+          if (el) el.textContent = count;
+        } catch (e) { /* ignore */ }
+      }
+      renderCount();
+      window.addEventListener('storage', renderCount);
+      setInterval(renderCount, 1000);
+    })();
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.10.5/dist/sweetalert2.all.min.js"></script>
+  <script src="nav.js"></script>
+</body>
+</html>
